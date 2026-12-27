@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: fualfit
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
