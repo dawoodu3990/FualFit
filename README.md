@@ -6,8 +6,7 @@ FualFit is the second website I've built. It's a fitness tracker where you can l
 
 It's pretty easy to remember what you had for breakfast, lunch and dinner. But what about the snack you had in between or the drink you picked up on the way home?
 
-I wanted a place where I could quickly add those things as I went about my day. That way, by the time I sat down for dinner, I wouldn't have to remember everything I ate and add it all up in my head.
-
+I wanted a place where I could quickly log what I ate throughout the day. That way, by the time I sat down for dinner, I wouldn't have to remember everything I ate and add up the calories in my head. I also wanted to better understand what I'm putting into my body, the nutritional value of the foods I eat, and how my eating habits might affect my health in the long run.
 ## What you can do so far
 
 - Create a free account so you can come back to today's food log later.
@@ -17,7 +16,7 @@ I wanted a place where I could quickly add those things as I went about my day. 
 
 ## How I built it
 
-After building my first website, Daydial, I wanted to try using Java for the backend. For FualFit, I used Java and Spring Boot to handle accounts and food entries, PostgreSQL to save them, and HTML, CSS and JavaScript for everything you see on the screen.
+After building my first website, Daydial, I wanted to try using Java for the backend of my next project. With the help of Claude AI, I built FualFit using Java and Spring Boot to manage user accounts and food entries, PostgreSQL to store the data, and HTML, CSS, and JavaScript for everything you see and interact with on the website.
 
 ## What's next
 
