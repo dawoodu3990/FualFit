@@ -1,52 +1,52 @@
 # FualFit
 
-FualFit is a daily food log for adults. Enter a food and its calories to update today's total. The app also estimates maintenance calories from age, weight, height, sex and activity level.
+FualFit is the second website I've built. It's a fitness tracker where you can log what you eat and see how many calories you've had so far today.
 
-## What works
+## Why I built it
 
-- Create an account, log in and log out.
-- Add or delete foods and see the daily total change.
-- Keep each account's entries separate in PostgreSQL.
-- See a maintenance estimate based on the Mifflin–St Jeor equation and an activity multiplier.
+It's pretty easy to remember what you had for breakfast, lunch and dinner. But what about the snack you had in between or the drink you picked up on the way home?
 
-The calculator gives a rough estimate. It does not prescribe a calorie target. This project is a demo. Use fictional profile details and sample foods when trying it out.
+I wanted a place where I could quickly add those things as I went about my day. That way, by the time I sat down for dinner, I wouldn't have to remember everything I ate and add it all up in my head.
 
-## How it works
+## What you can do so far
 
-The browser runs plain HTML, CSS and JavaScript. A Java 25 server built with Spring Boot serves both the website and its API. Spring Security handles login sessions, CSRF protection and password hashing with BCrypt. PostgreSQL stores the account details and food entries. The server creates the tables on startup.
+- Create a free account so you can come back to today's food log later.
+- Enter a food and its calories to update your daily total.
+- Delete an entry if you make a mistake, and your total updates automatically.
+- See an estimate of how many calories you need each day to maintain your current weight.
 
-## Deploy to Render
+## How I built it
 
-1. Put this folder's contents in a GitHub repository. Check that `Dockerfile`, `render.yaml`, `pom.xml` and `src/` appear on its front page.
-2. Create a separate PostgreSQL database for FualFit. For example, create a [Neon](https://console.neon.tech/) project and choose **Connect**. Copy the PostgreSQL connection string starting with `postgresql://`, including its SSL options. Keep the string private.
-3. On the [Render dashboard](https://dashboard.render.com/), choose **New → Blueprint**, connect this repository and select the branch containing the files. For a private repository, grant Render access to it first.
-4. Paste the connection string into the **Value** field for `DATABASE_URL`. Leave out shell commands, quotes and the variable name. Review the free web service configuration before deploying.
-5. When Render shows **Live**, open the service's public URL. Create a test account, add a food, sign out and sign back in to verify the saved entry.
+After building my first website, Daydial, I wanted to try using Java for the backend. For FualFit, I used Java and Spring Boot to handle accounts and food entries, PostgreSQL to save them, and HTML, CSS and JavaScript for everything you see on the screen.
 
-If you prefer the manual route, choose **New → Web Service** instead of creating a Blueprint. Select the same repository, Docker, the free instance, an empty root directory and the same `DATABASE_URL` variable. Choose one deployment method.
+## What's next
 
-Never commit a database URL, account password or API key. The example configuration contains no live credentials.
+I'm still working on FualFit. I'd like to add workout tracking, sync step counts and show your progress over time with charts.
 
-## Run locally
+One feature I'd really like to try building is a way to take a picture of your meal and get a calorie estimate. Right now, you have to look up the calories yourself and enter them manually.
 
-Install JDK 25, Maven 3.9 and PostgreSQL. With a local PostgreSQL role that can create databases, run the following from the project directory.
+---
+
+<details>
+<summary>Run FualFit locally or deploy it on Render</summary>
+
+### Run locally
+
+Install JDK 25, Maven 3.9 and PostgreSQL. With PostgreSQL running and a local role that can create databases, run these commands from the project folder.
 
 ```sh
 createdb fualfit
 mvn spring-boot:run
 ```
 
-Open [localhost:8080](http://localhost:8080). The default database is `fualfit` on localhost port 5432. By default the app uses your operating system username and a blank database password. If your local server requires a password, provide the database credentials through your shell or IDE before starting the app.
+Open [localhost:8080](http://localhost:8080). FualFit creates the tables on startup. It uses your operating system username and a blank database password by default. If needed, set `DB_USER` and `DB_PASSWORD` in your shell or IDE before starting the app.
 
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Full PostgreSQL connection string supplied by a database provider |
-| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Alternative local configuration using a JDBC URL and separate credentials |
-| `PORT` | HTTP port, defaulting to 8080 |
-| `RENDER` | Render sets this to true, enabling secure session cookies |
+### Deploy on Render
 
-Use only one database configuration at a time. Supply the variables directly through your shell or hosting dashboard.
+1. Check that `Dockerfile`, `render.yaml`, `pom.xml` and `src/` are at the top level of your GitHub repository.
+2. Create a separate PostgreSQL database for FualFit. If you're using [Neon](https://console.neon.tech/), choose **Connect** and copy the full `postgresql://` connection string, including its SSL options.
+3. In [Render](https://dashboard.render.com/), select **New → Blueprint** and connect the repository.
+4. Paste the connection string into the value field for `DATABASE_URL`. Keep it private and out of GitHub.
+5. Review the plan and deploy. Once the service is live, open its URL and add a sample food. Sign out and back in to check that the entry was saved.
 
-## Ideas for later
-
-Workout and step tracking, progress charts, photo-based calorie estimates, step syncing and a test-mode paid plan.
+</details>
